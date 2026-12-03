@@ -38,6 +38,7 @@
   --pink: #ff4fa3;
   --on-pink: #151a30;
   --pink-band: #ff69b4;
+  --strap: #2b3456;
   --glow: rgba(62,207,122,0.13);
   --band: #1e2542;
   --on-band: #eef0f7;
@@ -63,10 +64,9 @@
     --muted: #515a78;
     --accent: #0f7a3f;
     --on-accent: #ffffff;
-  --pink: #c2185b;
-  --on-pink: #ffffff;
     --pink: #c2185b;
     --on-pink: #ffffff;
+    --strap: #151a30;
     --glow: rgba(15,122,63,0.1);
     --band: #151a30;
     --on-band: #eef0f7;
@@ -87,6 +87,7 @@
   --on-accent: #ffffff;
   --pink: #c2185b;
   --on-pink: #ffffff;
+  --strap: #151a30;
   --glow: rgba(15,122,63,0.1);
   --band: #151a30;
   --on-band: #eef0f7;
@@ -377,6 +378,276 @@ h1 {
   width: 100%;
   height: auto;
   border-radius: 4px;
+}
+
+/* Lanyard badge. Shown only when JavaScript runs; badge.js drives the physics.
+   Sizes inside the card are in em, and the card's font-size is 1/15 of its width,
+   so the whole layout scales with --card-w. */
+.badge {
+  --card-w: 15rem;
+  --hang: 2.5rem;
+  display: none;
+  position: relative;
+  width: var(--card-w);
+  height: calc(var(--card-w) * 1.5 + var(--hang));
+}
+
+.js .badge { display: block; }
+.js .intro .portrait { display: none; }
+
+.badge-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: clip;
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.badge-strap {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.badge-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w);
+  height: calc(var(--card-w) * 1.5);
+  font-size: calc(var(--card-w) / 15);
+  transform: translateY(var(--hang));
+  transform-origin: 50% -1.4em;
+  transform-style: preserve-3d;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.badge-card.dragging { cursor: grabbing; }
+
+/* Silver ring through the punched slot */
+.badge-ring {
+  position: absolute;
+  top: -1.45em;
+  left: 50%;
+  width: 1.3em;
+  height: 2.6em;
+  margin-left: -0.65em;
+  border: 0.22em solid #c3c8d4;
+  border-radius: 0.65em;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.2);
+  transform: translateZ(1px);
+}
+
+.badge-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.9em;
+  background: #f7f6f2;
+  color: #151a30;
+  box-shadow: 0 0.75em 2em rgba(0,0,0,0.35), inset 0 0 0 1px rgba(0,0,0,0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Glossy plastic: a soft highlight that slides as the card turns */
+.badge-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,0.32) 48%, rgba(255,255,255,0) 58%);
+  background-size: 300% 100%;
+  background-position: var(--gloss, 85%) 0;
+  pointer-events: none;
+}
+
+.badge-back {
+  background: #29325a;
+  color: #eef0f7;
+  box-shadow: 0 0.75em 2em rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.18);
+  transform: rotateY(180deg);
+}
+
+.badge-back::after { opacity: 0.35; }
+
+.badge-face p { margin: 0; }
+
+.badge-slot {
+  position: absolute;
+  top: 0.65em;
+  left: 50%;
+  width: 2.6em;
+  height: 0.6em;
+  margin-left: -1.3em;
+  border-radius: 0.3em;
+  background: #20263f;
+  box-shadow: inset 0 0.1em 0.2em rgba(0,0,0,0.7);
+}
+
+.badge-pill {
+  position: absolute;
+  top: 0.6em;
+  left: 0.9em;
+  padding: 0.25em 0.75em;
+  border-radius: 1em;
+  background: #0f7a3f;
+  color: #fff;
+  font: 600 0.6em/1.2 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.badge-logo {
+  position: absolute;
+  top: 0.45em;
+  right: 0.9em;
+  color: #0f7a3f;
+  font: 700 1.05em/1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+/* Thin accent rules above and below the headline, like a printed pass */
+.badge-title {
+  position: absolute;
+  top: 2.15em;
+  left: 0.75em;
+  right: 0.75em;
+  padding: 0.2em 0 0.1em;
+  border-block: 0.1em solid #0f7a3f;
+  text-align: center;
+}
+
+.badge-title span {
+  display: block;
+  font: 700 2.45em/0.95 var(--display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  transform: scaleY(1.2);
+}
+
+.badge-photo {
+  position: absolute;
+  top: 5.2em;
+  left: 0.9em;
+  z-index: 1;
+  width: 9.6em;
+  height: 11.4em;
+  overflow: hidden;
+  border-radius: 0.35em;
+  box-shadow: 0.4em 0.4em 0 #3ecf7a;
+}
+
+.badge-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.badge-side {
+  position: absolute;
+  top: 5.4em;
+  right: 0.85em;
+  height: 11em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+.badge-side span {
+  color: #515a78;
+  font: 400 0.68em/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.badge-name {
+  position: absolute;
+  top: 17.4em;
+  left: 0.9em;
+}
+
+.badge-name span {
+  display: inline-block;
+  padding: 0.35em 0.7em;
+  border-radius: 0.25em;
+  background: #151a30;
+  color: #fff;
+  font: 600 0.66em/1.2 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3em;
+  padding: 0 0.9em;
+  background: #151a30;
+  color: #fff;
+}
+
+.badge-foot b {
+  font: 700 1.3em/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-foot span {
+  color: #3ecf7a;
+  font: 400 0.62em/1 var(--mono);
+}
+
+.badge-mark {
+  position: absolute;
+  top: 0.75em; /* in this element's own 5.5em font size, so about 4em of the card */
+  left: 0;
+  right: 0;
+  color: #3ecf7a;
+  font: 700 5.5em/1 var(--display);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.badge-info {
+  position: absolute;
+  top: 12.5em;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  text-align: center;
+}
+
+.badge-info span { font: 600 0.85em/1.3 var(--body); }
+.badge-info span + span { color: #aab1c8; font-weight: 400; }
+
+.badge-url {
+  position: absolute;
+  bottom: 1.4em;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.badge-url span {
+  color: #3ecf7a;
+  font: 400 0.7em/1 var(--mono);
+}
+
+@media (max-width: 38rem) {
+  .badge { order: -1; --card-w: 10rem; --hang: 2rem; }
 }
 
 /* Sections */
@@ -984,7 +1255,10 @@ footer .stack {
 
 @media print {
   nav,
-  .skip-link { display: none; }
+  .skip-link,
+  .js .badge { display: none; }
+
+  .js .intro .portrait { display: block; }
 
   body,
   footer { background: #fff; color: #000; }
