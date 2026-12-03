@@ -13,6 +13,15 @@
   var badge = document.querySelector(".badge");
   if (!badge) return;
 
+  // If an outdated stylesheet is cached, the badge has no styles and would show
+  // as loose pieces. Hide it and leave the regular portrait instead.
+  if (getComputedStyle(badge).position !== "relative") {
+    badge.style.display = "none";
+    return;
+  }
+  // theme.js normally adds this; set it here too in case an older copy is cached.
+  document.documentElement.classList.add("js");
+
   var layer = badge.querySelector(".badge-layer");
   var canvas = badge.querySelector(".badge-strap");
   var card = badge.querySelector(".badge-card");

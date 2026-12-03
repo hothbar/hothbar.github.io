@@ -647,7 +647,7 @@ h1 {
 }
 
 @media (max-width: 38rem) {
-  .badge { order: -1; --card-w: 10rem; --hang: 2rem; }
+  .badge { order: -1; justify-self: end; --card-w: 10rem; --hang: 2rem; }
 }
 
 /* Sections */
