@@ -28,6 +28,7 @@
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/theme.js"></script>
+  <script src="/assets/badge.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,6 +89,36 @@
         <source type="image/webp" srcset="/assets/profile-480.webp">
         <img src="/assets/profile-480.jpg" alt="Portrait of Hoth Stephen Bar Jock" width="480" height="600" fetchpriority="high">
       </picture>
+
+      <!-- Lanyard badge: replaces the portrait when JavaScript runs (see assets/badge.js); the portrait stays as the fallback -->
+      <div class="badge" role="img" aria-label="Portrait of Hoth Stephen Bar Jock on a developer ID badge hanging from a lanyard">
+        <div class="badge-layer">
+          <canvas class="badge-strap"></canvas>
+          <div class="badge-card">
+            <span class="badge-ring"></span>
+            <div class="badge-face badge-front">
+              <span class="badge-slot"></span>
+              <span class="badge-pill">Software</span>
+              <span class="badge-logo">HJ</span>
+              <p class="badge-title"><span>Developer</span></p>
+              <picture class="badge-photo">
+                <source type="image/avif" srcset="/assets/profile-480.avif">
+                <source type="image/webp" srcset="/assets/profile-480.webp">
+                <img src="/assets/profile-480.jpg" alt="" width="480" height="600" draggable="false">
+              </picture>
+              <p class="badge-side"><span>Backend &bull; Data &bull; Web</span></p>
+              <p class="badge-name"><span>Hoth Stephen Bar Jock</span></p>
+              <p class="badge-foot"><b>Portfolio</b><span>hothjock.com</span></p>
+            </div>
+            <div class="badge-face badge-back">
+              <span class="badge-slot"></span>
+              <p class="badge-mark">HJ</p>
+              <p class="badge-info"><span>Computer Science</span><span>McGill University</span></p>
+              <p class="badge-url"><span>hothjock.com</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div class="pipe">

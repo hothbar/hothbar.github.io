@@ -5,6 +5,9 @@
   var root = document.documentElement;
   var KEY = "theme";
 
+  // Lets CSS swap in script-only features (the lanyard badge) before first paint
+  root.classList.add("js");
+
   function saved() {
     try {
       var t = localStorage.getItem(KEY);
